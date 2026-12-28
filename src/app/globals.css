@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* ডেনিম-নীল: প্রধান রঙ */
+ 
   --color-denim-50: #eef3f9;
   --color-denim-100: #dce7f3;
   --color-denim-200: #b8cfe6;
@@ -11,17 +11,16 @@
   --color-denim-800: #1e3a5f;
   --color-denim-900: #152a45;
 
-  /* সুতার সোনালি: গুরুত্ব বোঝাতে */
+
   --color-gold-100: #f7edc8;
   --color-gold-400: #dcb73f;
   --color-gold-500: #c9a227;
   --color-gold-600: #a98617;
 
-  /* সাইডবারের গাঢ় নীল */
   --color-navy-800: #0d2b61;
   --color-navy-950: #071a3f;
 
-  /* সাইডবার আইকনের হোভার অ্যানিমেশন */
+
   --animate-icon-wiggle: icon-wiggle 0.55s ease-in-out;
   @keyframes icon-wiggle {
     0%, 100% { transform: rotate(0) scale(1); }
@@ -30,7 +29,7 @@
     75% { transform: rotate(-6deg) scale(1.1); }
   }
 
-  /* পেজ লোডারের অ্যানিমেশন */
+  
   --animate-loader-in: loader-in 0.2s ease-out 0.15s both;
   @keyframes loader-in {
     from { opacity: 0; }
@@ -92,16 +91,14 @@
     50% { transform: translateY(-5px); }
   }
 
-  /* কার্ডের আকৃতি ও ছায়া: সব পেজে একই look */
   --radius-card: 1rem;
   --shadow-card: 0 1px 2px rgba(21, 42, 69, 0.04), 0 4px 16px rgba(21, 42, 69, 0.06);
 
-  /* পেজ ও লেখার রঙ */
   --color-paper: #f6f7f9;
   --color-ink: #1b2430;
   --color-line: #dfe4ea;
 
-  /* ফন্ট */
+
   --font-sans: var(--font-body-src), "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-heading-src), "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
 }
@@ -117,7 +114,6 @@ h3 {
   font-family: var(--font-heading);
 }
 
-/* shadcn-ধাঁচের নামকরা রঙ: সব UI কম্পোনেন্ট এগুলো ব্যবহার করে */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -330,4 +326,33 @@ button:not(:disabled):active {
   -webkit-text-fill-color: #0f2a5c;
   caret-color: #0f2a5c;
   transition: background-color 9999s ease-out 0s;
+}
+/* MERCHFLOW guide bot */
+@keyframes merchflow-bot-enter {
+  from { transform: translateY(160%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes merchflow-bot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.merchflow-bot-enter { animation: merchflow-bot-enter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.merchflow-bot-float { display: block; animation: merchflow-bot-float 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .merchflow-bot-enter, .merchflow-bot-float { animation: none; }
+}
+
+
+@keyframes merchflow-bot-enter {
+  from { transform: translateY(160%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes merchflow-bot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.merchflow-bot-enter { animation: merchflow-bot-enter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.merchflow-bot-float { display: block; animation: merchflow-bot-float 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .merchflow-bot-enter, .merchflow-bot-float { animation: none; }
 }

@@ -1,0 +1,100 @@
+﻿/* Entrance fade */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Gentle up-down float */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Hello wobble */
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
+}
+
+.wrap {
+  position: fixed;
+  z-index: 50;
+  width: 120px;
+  height: 120px;
+  animation: fadeIn 0.6s ease-out both;
+  transition:
+    left 1.2s cubic-bezier(0.65, 0, 0.35, 1),
+    top 1.2s cubic-bezier(0.65, 0, 0.35, 1),
+    transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Middle of the screen, scaled up */
+.center {
+  left: calc(50% - 60px);
+  top: calc(50% - 60px);
+  transform: scale(2);
+}
+
+/* Bottom-right corner, normal size, 16px from the edges */
+.corner {
+  left: calc(100% - 136px);
+  top: calc(100% - 136px);
+  transform: scale(1);
+}
+
+.float {
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+
+.wave {
+  display: block;
+  transform-origin: 50% 90%;
+  animation: wave 0.6s ease-in-out 4;
+}
+
+.bubble {
+  position: fixed;
+  z-index: 51;
+  left: 50%;
+  top: calc(50% - 190px);
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0b2a5b;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(11, 42, 91, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.bubbleOn {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap,
+  .float,
+  .wave {
+    animation: none;
+  }
+  .wrap {
+    transition: none;
+  }
+}
