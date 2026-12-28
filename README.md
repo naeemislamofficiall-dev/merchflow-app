@@ -182,6 +182,16 @@ Role + permission + scope access control, MFA (authenticator app + backup codes)
 
 ---
 
+### 🤖 Guide Assistant
+
+A built-in guide bot appears on every page. It starts in the middle of the screen, then moves to the bottom-right corner. Click it to ask how to set up the project, fix login, find a page, load demo data or check an error.
+
+- **Rule-based:** it matches keywords in your question to a fixed set of answers. It does not call any external AI service and needs no API key.
+- **Quick questions:** tap a suggestion for an instant answer, or type your own.
+- **Links:** answers link to the relevant pages.
+- **Editable:** answers live in `src/components/assistant/assistant-knowledge.ts`. To add a topic, add an entry to the `topics` array with its keywords and reply.
+- **UI:** `src/components/assistant/assistant-bot.tsx`, with styles in `assistant-bot.module.css`. The robot image is `public/assistant-bot.png`.
+
 ## 🧩 Modules
 
 <details>
@@ -442,7 +452,7 @@ Never commit secrets.
 DATABASE_URL="postgresql://..."
 ```
 
-Add any other variables your setup needs (for example the auth secret).
+Login also needs Upstash Redis: UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.
 
 ### 4. Generate the Prisma client
 
