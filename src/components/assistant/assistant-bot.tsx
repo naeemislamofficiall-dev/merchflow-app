@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { getReply, QUICK_QUESTIONS, type Reply } from "./assistant-knowledge";
 import styles from "./assistant-bot.module.css";
@@ -83,7 +84,9 @@ useEffect(() => {
     setOpen((v) => !v);
   }
 
-  if (!ready) return null;
+  const pathname = usePathname();
+
+  if (pathname === "/login" || !ready) return null;
 
   return (
     <>
