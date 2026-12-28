@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
-import { AssistantBot } from "@/components/assistant/assistant-bot";
+import { AssistantGate } from "@/components/assistant/assistant-gate";
 import "./globals.css";
 
 const body = IBM_Plex_Sans({
@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${body.variable} ${heading.variable}`}>
       <body className="bg-paper font-sans text-ink antialiased">{children}
-        <AssistantBot />
+        <AssistantGate />
       </body>
     </html>
   );
